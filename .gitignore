@@ -1,0 +1,10 @@
+# Dados brutos do cliente: ficam só na máquina local (repositório público)
+Reports Data/
+PDF Reports/
+Style Reference/
+_build/data.json
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

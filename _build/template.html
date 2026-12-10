@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HO · Dashboard de Resultados</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%2300305E%27/%3E%3Crect x=%2716%27 y=%2734%27 width=%277%27 height=%2714%27 rx=%272%27 fill=%27white%27/%3E%3Crect x=%2728.5%27 y=%2724%27 width=%277%27 height=%2724%27 rx=%272%27 fill=%27white%27/%3E%3Crect x=%2741%27 y=%2716%27 width=%277%27 height=%2732%27 rx=%272%27 fill=%27white%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#00305E; --navy-2:#0A4079; --navy-deep:#001D3A; --blue:#046BD2; --sky:#5AA9F5;
+    --teal:#1FB59B; --red:#E5484D; --gold:#F2A65A;
+    --bg:#F3F7FB; --card:#FFFFFF; --text:#16263D; --title:#00305E; --muted:#58677D; --line:#E3EAF3; --track:#E3EAF3; --soft:#EEF4FB;
+    --shadow:0 10px 26px rgba(0,48,94,.07);
+    --radius:16px;
+    --display:'Sora',system-ui,sans-serif; --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    /* canais: paleta validada (CVD e visão normal, todos os pares) */
+    --c-google:#257DE0; --c-youtube:#EC4647; --c-facebook:#00B894; --c-instagram:#F2A600;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  [hidden]{display:none !important;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--body);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;}
+  p{margin:0;} a{color:inherit;}
+  button{font:inherit;color:inherit;}
+  ::selection{background:rgba(4,107,210,.22);}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .wrap{max-width:1180px;margin:0 auto;padding-inline:28px;}
+  @media(max-width:560px){.wrap{padding-inline:16px;}}
+
+  /* barra superior */
+  .topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(0,48,94,.06);}
+  .topbar-inner{height:80px;display:flex;align-items:center;gap:18px;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:18px;min-width:0;}
+  .brand-badge{display:flex;align-items:center;flex:none;}
+  .brand-badge img{height:52px;width:auto;display:block;}
+  .brand-fallback{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy);}
+  .brand-txt{color:var(--title);font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:18px;border-left:1px solid var(--line);}
+  .brand-txt small{display:block;font-family:var(--body);font-weight:500;font-size:12px;color:var(--muted);}
+  .tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:100px;flex:none;}
+  .tabs a{color:var(--muted);font-size:13.5px;font-weight:700;text-decoration:none;padding:8px 18px;border-radius:100px;transition:color .2s,background .2s;font-family:var(--display);}
+  .tabs a:hover{color:var(--title);background:#E1EBF7;}
+  .tabs a.active{color:#fff;background:var(--blue);}
+  @media(max-width:640px){.brand-txt{display:none;} .tabs a{padding:8px 12px;} .brand-badge img{height:34px;} .topbar-inner{height:64px;}}
+
+  /* hero */
+  .hero{color:#fff;position:relative;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;padding:84px 0 46px;background:var(--navy-deep);}
+  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:right center;transform:scale(1.06);animation:heroZoom 16s ease-out forwards;}
+  @keyframes heroZoom{to{transform:scale(1);}}
+  .hero::before{content:'';position:absolute;inset:0;z-index:1;background:
+    linear-gradient(90deg,rgba(0,29,58,.97) 0%,rgba(0,29,58,.9) 34%,rgba(0,40,80,.55) 64%,rgba(0,40,80,.18) 100%),
+    linear-gradient(0deg,rgba(0,29,58,.95) 0%,rgba(0,29,58,.35) 38%,transparent 60%);}
+  .hero::after{content:'';position:absolute;left:-120px;top:-160px;width:520px;height:520px;border-radius:50%;z-index:1;background:radial-gradient(circle,rgba(4,107,210,.35) 0%,transparent 65%);pointer-events:none;}
+  .hero>.wrap{position:relative;z-index:2;width:100%;}
+  .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:2.2px;font-size:11.5px;font-weight:700;color:#9CC4F2;margin-bottom:14px;}
+  .hero-eyebrow::before{content:'';width:28px;height:2px;background:var(--sky);border-radius:2px;}
+  .hero h1{font-size:clamp(32px,5.4vw,56px);font-weight:800;line-height:1.06;letter-spacing:-1px;max-width:760px;}
+  .hero h1 .hl{background:linear-gradient(90deg,#5AA9F5,#8DF0DA);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub{font-size:16px;line-height:1.6;color:#D3E1F3;margin-top:16px;max-width:640px;}
+  .hero-sub b{color:#8DF0DA;font-weight:700;}
+  .hero-meta{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;}
+  .hero-meta span{font-size:12px;color:#DCE8F7;border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:6px 13px;background:rgba(0,29,58,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}
+  .hero-meta b{color:#fff;font-weight:600;}
+  .hero-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;max-width:900px;}
+  @media(max-width:760px){.hero-kpis{grid-template-columns:1fr;} .hero{min-height:0;padding-top:56px;}}
+  .hk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:16px 18px;min-width:0;transition:transform .25s,background .25s;}
+  .hk:hover{transform:translateY(-3px);background:rgba(255,255,255,.11);}
+  .hk .n{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1;color:#8DF0DA;letter-spacing:-1px;display:flex;align-items:center;gap:8px;}
+  .hk .n svg{width:22px;height:22px;stroke:#8DF0DA;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+  .hk .l{font-size:13px;color:#fff;font-weight:700;margin-top:8px;}
+  .hk .d{font-size:11.5px;color:#A9C0E0;margin-top:3px;line-height:1.45;}
+
+  /* destaque de crescimento */
+  .grow-band{border-radius:22px;color:#fff;padding:34px 36px;position:relative;overflow:hidden;margin-bottom:22px;
+    background:linear-gradient(120deg,#052F3F 0%,#08574F 55%,#0C7A68 100%);box-shadow:0 18px 40px rgba(8,87,79,.25);}
+  .grow-band::after{content:'';position:absolute;right:-90px;top:-110px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(111,227,206,.3) 0%,transparent 70%);pointer-events:none;}
+  .gb-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:18px 48px;align-items:center;}
+  @media(max-width:760px){.gb-inner{grid-template-columns:1fr;} .grow-band{padding:26px 22px;}}
+  .gb-tag{grid-column:1/-1;display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8DF0DA;}
+  .gb-tag i{width:22px;height:22px;border-radius:50%;background:rgba(111,227,206,.22);display:inline-flex;align-items:center;justify-content:center;}
+  .gb-tag svg{width:12px;height:12px;stroke:#8DF0DA;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .gb-num{font-family:var(--display);font-weight:800;font-size:clamp(52px,8.5vw,92px);line-height:1;letter-spacing:-2px;text-shadow:0 6px 30px rgba(111,227,206,.35);padding-right:48px;border-right:1px solid rgba(141,240,218,.28);}
+  @media(max-width:760px){.gb-num{padding-right:0;border-right:0;}}
+  .gb-num small{display:block;margin-top:12px;font-family:var(--body);font-size:12.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:#8DF0DA;text-shadow:none;}
+  .gb-txt h3{font-size:clamp(19px,2.4vw,25px);font-weight:700;line-height:1.3;margin-bottom:8px;}
+  .gb-txt p{font-size:14px;line-height:1.6;color:#C5ECE4;max-width:560px;}
+  .gb-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+  .gb-chips span{font-size:12px;font-weight:700;padding:6px 13px;border-radius:100px;background:rgba(255,255,255,.12);border:1px solid rgba(141,240,218,.35);color:#fff;}
+  .wins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+  .win{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0;border-top:3px solid var(--teal);transition:transform .25s;}
+  .win:hover{transform:translateY(-3px);}
+  .win .top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .win .sc{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);display:flex;align-items:center;gap:7px;}
+  .win .sc .dot{width:9px;height:9px;border-radius:3px;}
+  .win .ic{width:28px;height:28px;border-radius:50%;background:#DCF5EF;display:flex;align-items:center;justify-content:center;flex:none;}
+  .win .ic svg{width:15px;height:15px;stroke:#0C8A73;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+  .win .pc{font-family:var(--display);font-weight:800;font-size:30px;color:#0C7A66;letter-spacing:-.5px;line-height:1.1;}
+  .win .mt{font-size:14px;font-weight:700;color:var(--title);}
+  .win .dt{font-size:12px;color:var(--muted);line-height:1.5;}
+
+  /* ano a ano */
+  .yoy{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+  .yc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0;}
+  .yc .yt{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;}
+  .yc .yg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px;}
+  .yc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end;height:150px;}
+  .yc .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0;}
+  .yc .col .v{font-family:var(--display);font-weight:700;font-size:12px;color:var(--title);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .yc .col .bar{width:100%;max-width:58px;border-radius:6px 6px 2px 2px;background:#C9D7EA;min-height:3px;transition:height .6s cubic-bezier(.2,.7,.3,1);}
+  .yc .col.on .bar{background:linear-gradient(180deg,#5AA9F5,#046BD2);}
+  .yc .col.on .v{color:var(--blue);}
+  .yc .col .y{font-size:11.5px;font-weight:700;color:var(--muted);}
+  .yc .col.on .y{color:var(--title);}
+
+  /* modo compacto (páginas de 2024 e 2025) */
+  body.compact .block{margin-bottom:32px;}
+  body.compact .hero{min-height:470px;padding:60px 0 36px;}
+  body.compact .hero-kpis{margin-top:22px;}
+  body.compact .grow-band{padding:26px 32px;margin-bottom:18px;}
+  body.compact .gb-num{font-size:clamp(48px,7vw,76px);}
+  body.compact .wins,body.compact .yoy{grid-template-columns:repeat(3,minmax(0,1fr));}
+  body.compact .win{padding:16px 18px;}
+  body.compact .yc .cols{height:128px;}
+  body.compact .kpis{grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:10px;}
+  body.compact .kpi{padding:12px 12px;gap:5px;}
+  body.compact .kpi .val{font-size:17px;}
+  body.compact .kpi .lbl{font-size:11px;}
+  @media(max-width:900px){body.compact .wins,body.compact .yoy{grid-template-columns:1fr;}}
+  .card.collapsed tr.more{display:none;}
+  .more-btn{margin-top:12px;font:inherit;font-size:12px;font-weight:600;color:var(--blue);background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .more-btn::before{content:"▸";display:inline-block;transition:transform .2s;}
+  .card:not(.collapsed) .more-btn::before{transform:rotate(90deg);}
+
+  /* login */
+  html.locked body>:not(#gate){display:none !important;}
+  html:not(.locked) #gate{display:none;}
+  #gate{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff;background:var(--navy-deep);overflow:hidden;}
+  .gate-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55;transform:scale(1.08);animation:heroZoom 20s ease-out forwards;}
+  #gate::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 50%,rgba(0,29,58,.55) 0%,rgba(0,29,58,.92) 70%);}
+  .gate-card{position:relative;z-index:2;width:100%;max-width:410px;text-align:center;background:rgba(0,29,58,.55);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:36px 30px 30px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.45);}
+  .gate-logo{display:inline-flex;align-items:center;background:#fff;padding:14px 26px;border-radius:16px;box-shadow:0 14px 32px rgba(0,10,30,.4);margin-bottom:24px;min-height:70px;}
+  .gate-logo img{height:44px;width:auto;}
+  .gate-card .hero-eyebrow{margin-bottom:8px;}
+  .gate-card h1{font-size:25px;font-weight:700;margin-bottom:8px;}
+  .gate-card p{font-size:13.5px;color:#C6D6EC;line-height:1.55;margin-bottom:22px;}
+  .gate-form{display:flex;flex-direction:column;gap:12px;}
+  .gate-form input{font:inherit;font-size:15px;padding:14px 16px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;text-align:center;letter-spacing:.5px;}
+  .gate-form input::placeholder{color:#9CB6D8;}
+  .gate-form input:focus{outline:none;border-color:var(--sky);background:rgba(255,255,255,.12);}
+  .gate-form button{font:inherit;font-weight:700;font-size:15px;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,transform .2s;}
+  .gate-form button:hover{background:#0A7BEB;transform:translateY(-2px);}
+  .gate-form button:disabled{opacity:.6;cursor:wait;transform:none;}
+  .gate-err{min-height:20px;font-size:13px;color:#FF9A9E;margin:0 !important;}
+  @keyframes shake{20%,60%{transform:translateX(-6px);}40%,80%{transform:translateX(6px);}}
+  .gate-card.shake{animation:shake .35s;}
+
+  /* filtros */
+  @media(max-width:700px){.filters{position:static !important;} .flabel{min-width:0;width:100%;}}
+  .filters{position:sticky;top:80px;z-index:40;background:rgba(243,247,251,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  @media(max-width:640px){.filters{top:64px;}}
+  .filters-inner{display:flex;flex-direction:column;gap:10px;padding-block:12px;}
+  .frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .flabel{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);min-width:58px;}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,background .15s,color .15s;}
+  .chip:hover{border-color:#C5D3E5;color:var(--text);}
+  .chip .dot{width:9px;height:9px;border-radius:3px;background:var(--dc,#9AA9BD);opacity:.35;transition:opacity .15s;}
+  .chip[aria-pressed="true"]{border-color:var(--title);color:var(--title);background:#fff;}
+  .chip[aria-pressed="true"] .dot{opacity:1;}
+  .chip.ghost{border-style:dashed;}
+  .seg{display:flex;gap:4px;flex-wrap:wrap;}
+  .seg button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;min-width:44px;}
+  .seg button:hover{color:var(--text);border-color:#C5D3E5;}
+  .seg button[aria-pressed="true"]{background:var(--title);border-color:var(--title);color:#fff;}
+  .seg button.wide{padding-inline:14px;}
+
+  /* seções */
+  main{padding:34px 0 10px;}
+  .block{margin-bottom:44px;}
+  .blk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+  .eyebrow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--blue);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .eyebrow .dot{width:10px;height:10px;border-radius:3px;}
+  .blk-title{font-size:clamp(20px,2.6vw,25px);font-weight:700;color:var(--title);line-height:1.2;}
+  .blk-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55;max-width:760px;}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;min-width:0;}
+  .card-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;}
+  .note{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:12px;}
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:stretch;}
+  @media(max-width:900px){.grid2{grid-template-columns:1fr;}}
+  .stack{display:flex;flex-direction:column;gap:18px;}
+
+  .chg{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:100px;white-space:nowrap;}
+  .chg.good{background:#DCF5EF;color:#0C7A66;} .chg.bad{background:#FCE3E4;color:#B92B33;} .chg.neutral{background:#DDEBFB;color:#0B5CB8;} .chg.plain{background:#E8EDF4;color:#58677D;}
+
+  /* KPIs */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:420px){.stats{grid-template-columns:1fr;}}
+  .stat{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 20px 18px;display:flex;flex-direction:column;gap:6px;border-top:3px solid transparent;min-width:0;transition:transform .25s,border-color .25s;}
+  .stat:hover{transform:translateY(-3px);border-top-color:var(--blue);}
+  .stat .lbl{font-size:12px;font-weight:600;color:var(--muted);}
+  .stat .val{font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,29px);color:var(--title);letter-spacing:-.5px;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .stat .sub{font-size:11px;color:var(--muted);}
+  .stat .chg{align-self:flex-start;margin-top:4px;}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px;}
+  .kpi{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow);border-left:3px solid transparent;min-width:0;}
+  .kpi.good:hover{border-left-color:var(--teal);} .kpi.bad:hover{border-left-color:var(--red);} .kpi.neutral:hover,.kpi.plain:hover{border-left-color:var(--blue);}
+  .kpi .lbl{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.3;}
+  .kpi .lbl i{font-style:normal;font-weight:500;opacity:.8;}
+  .kpi .val{font-family:var(--display);font-weight:800;font-size:19px;color:var(--title);font-variant-numeric:tabular-nums;}
+  .kpi .chg{align-self:flex-start;}
+
+  /* barra de participação */
+  .share-bar{display:flex;height:44px;border-radius:10px;overflow:hidden;gap:2px;background:#fff;}
+  .share-bar .s{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;min-width:0;transition:filter .15s;cursor:default;white-space:nowrap;overflow:hidden;}
+  .share-bar .s:hover{filter:brightness(1.1);}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:600;margin-top:14px;}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0;}
+
+  .insights{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;}
+  .insights li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+  .insights li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--blue);}
+  .insights li b{color:var(--title);}
+
+  /* tabelas */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .tbl th{text-align:right;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:700;padding:0 10px 10px;border-bottom:1px solid var(--line);white-space:nowrap;}
+  .tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0;}
+  .tbl td{padding:10px;border-bottom:1px solid var(--line);color:var(--text);vertical-align:middle;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;}
+  .tbl tbody tr:hover{background:var(--soft);}
+  .tbl tbody tr:last-child td{border-bottom:none;}
+  .tbl tfoot td{border-top:1.5px solid var(--line);border-bottom:none;font-weight:700;color:var(--title);}
+  .tbl .nm{font-weight:600;color:var(--title);display:flex;align-items:center;gap:8px;}
+  .tbl .nm .dot{width:9px;height:9px;border-radius:3px;flex:none;}
+  .tbl .na{color:#A4B1C3;}
+  .tbl .wrapcell{white-space:normal;min-width:260px;max-width:520px;text-align:left;line-height:1.45;}
+  .bar-cell{display:flex;align-items:center;gap:8px;justify-content:flex-end;}
+  .bar-cell .trk{width:64px;height:7px;border-radius:100px;background:var(--track);overflow:hidden;}
+  .bar-cell .trk i{display:block;height:100%;border-radius:100px;background:var(--blue);}
+  .rank{display:inline-flex;width:22px;height:22px;border-radius:7px;background:var(--soft);color:var(--title);font-weight:700;font-size:11px;align-items:center;justify-content:center;margin-right:10px;flex:none;}
+  .term{display:flex;align-items:center;font-weight:600;color:var(--title);}
+
+  /* gráfico mensal */
+  .chart{position:relative;width:100%;}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible;}
+  .chart .grid line{stroke:var(--line);stroke-width:1;}
+  .chart .axis text{font-size:11px;fill:var(--muted);font-family:var(--body);font-variant-numeric:tabular-nums;}
+  .chart .xlab{font-size:11.5px;fill:var(--muted);font-weight:600;font-family:var(--body);}
+  .chart .xlab.on{fill:var(--title);font-weight:700;}
+  .chart .col{cursor:pointer;}
+  .chart .col .hit{fill:transparent;}
+  .chart .col:hover .hit{fill:rgba(4,107,210,.05);}
+  .chart .tot{font-size:10.5px;fill:var(--title);font-weight:700;font-family:var(--body);font-variant-numeric:tabular-nums;}
+  details.tview{margin-top:14px;}
+  details.tview summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--blue);list-style:none;display:inline-flex;align-items:center;gap:6px;}
+  details.tview summary::-webkit-details-marker{display:none;}
+  details.tview summary::before{content:"▸";transition:transform .2s;display:inline-block;}
+  details.tview[open] summary::before{transform:rotate(90deg);}
+  details.tview .table-wrap{margin-top:12px;}
+
+  /* FB x IG */
+  .vs{display:flex;flex-direction:column;gap:18px;}
+  .vs .m{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;align-items:center;}
+  .vs .m .lbl{font-size:12.5px;color:var(--muted);font-weight:600;}
+  .vs .bars{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .vs .b{display:grid;grid-template-columns:1fr 96px;gap:10px;align-items:center;}
+  .vs .trk{height:10px;border-radius:100px;background:var(--track);overflow:hidden;}
+  .vs .trk i{display:block;height:100%;border-radius:0 4px 4px 0;}
+  .vs .v{color:var(--title);font-weight:700;font-family:var(--display);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;}
+  @media(max-width:520px){.vs .m{grid-template-columns:1fr;}}
+
+  /* avisos */
+  .warn{background:#FFF8EC;border:1px solid #F6D9A8;border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;}
+  .warn svg{flex:none;width:20px;height:20px;stroke:#B26B12;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;}
+  .warn b{color:#7A4A0C;display:block;font-size:13.5px;margin-bottom:3px;}
+  .warn p{font-size:12.5px;color:#7A5A2E;line-height:1.55;}
+
+  .empty{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;}
+
+  footer{padding:30px 0 50px;color:var(--muted);font-size:11.5px;line-height:1.6;border-top:1px solid var(--line);margin-top:10px;}
+
+  #tip{position:fixed;z-index:200;pointer-events:none;background:#001D3A;color:#fff;font-size:12px;padding:10px 12px;border-radius:9px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;transition:opacity .1s;min-width:170px;max-width:280px;}
+  #tip.on{opacity:1;}
+  #tip .tt{font-weight:700;margin-bottom:6px;font-family:var(--display);}
+  #tip .tr{display:flex;justify-content:space-between;gap:14px;line-height:1.7;font-variant-numeric:tabular-nums;}
+  #tip .tr span{display:flex;align-items:center;gap:6px;color:#C6D6EC;}
+  #tip .tr i{width:8px;height:8px;border-radius:2px;display:inline-block;}
+  #tip .tr.tot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:4px;font-weight:700;}
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;} html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="gate-bg" id="gateBg"></div>
+  <div class="gate-card" id="gateCard">
+    <div class="gate-logo"><img src="https://hospitaloftalmologico.com.br/wp-content/uploads/2024/08/logo-600x163.webp" alt="HO Hospital Oftalmológico" onerror="this.outerHTML='<span class=&quot;brand-fallback&quot; style=&quot;font-size:20px&quot;>HO Hospital Oftalmológico</span>'"></div>
+    <p class="hero-eyebrow">Tráfego pago · 2024 a 2026</p>
+    <h1>Dashboard de Resultados</h1>
+    <p>Área restrita. Digite a senha para acessar os resultados do HO.</p>
+    <form class="gate-form" id="gateForm" autocomplete="off">
+      <input type="password" id="gatePass" placeholder="Senha" aria-label="Senha" autofocus>
+      <button type="submit" id="gateBtn">Entrar</button>
+      <p class="gate-err" id="gateErr" role="alert"></p>
+    </form>
+  </div>
+</div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-badge"><img src="https://hospitaloftalmologico.com.br/wp-content/uploads/2024/08/logo-600x163.webp" alt="HO Hospital Oftalmológico" onerror="this.outerHTML='<span class=&quot;brand-fallback&quot;>HO</span>'"></span>
+      <span class="brand-txt">Resultados de Tráfego Pago<small>Hospital Oftalmológico · Ribeirão Preto</small></span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Ano">
+      <a href="#2024" data-year="2024">2024</a>
+      <a href="#2025" data-year="2025">2025</a>
+      <a href="#2026" data-year="2026">2026</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="hero"><div class="hero-bg" id="heroBg"></div><div class="wrap" id="heroInner"></div></section>
+
+<div class="filters">
+  <div class="wrap filters-inner">
+    <div class="frow">
+      <span class="flabel">Canais</span>
+      <div class="chips" id="chFilter"></div>
+    </div>
+    <div class="frow" id="periodRow" hidden>
+      <span class="flabel">Período</span>
+      <div class="seg" id="periodFilter"></div>
+    </div>
+  </div>
+</div>
+
+<main><div class="wrap" id="app"></div></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/* Dados criptografados (AES-256-CBC, chave derivada da senha com PBKDF2-SHA256) */
+const ENC = /*__ENC__*/null;
+const IMG = /*__IMG__*/null;
+let RAW = null;
+
+/* ---------- configuração ---------- */
+const CH = {
+  google:   {name:'Google Pesquisa', short:'Google',   color:'var(--c-google)',   hex:'#257DE0'},
+  youtube:  {name:'YouTube',         short:'YouTube',  color:'var(--c-youtube)',  hex:'#EC4647'},
+  facebook: {name:'Facebook',        short:'Facebook', color:'var(--c-facebook)', hex:'#00B894'},
+  instagram:{name:'Instagram',       short:'Instagram',color:'var(--c-instagram)',hex:'#F2A600'}
+};
+const ORDER = ['google','youtube','facebook','instagram'];
+const MONTHS = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov'];
+const MONTHS_FULL = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro'];
+const MONTH_KEYS = MONTHS.map((_,i)=>'2026-'+String(i+1).padStart(2,'0'));
+const SUSPECT_META = {};
+/* Comparações de crescimento não usam o bloco Meta de 2024 (dados do relatório sob revisão interna) */
+const isMeta = c => c==='facebook' || c==='instagram';
+const isCompact = () => state.year!=="2026";
+
+const state = { year:'2026', sel:new Set(ORDER), period:'year', metric:'cost' };
+
+/* ---------- formatação ---------- */
+const NF = (min,max)=>new Intl.NumberFormat('pt-BR',{minimumFractionDigits:min,maximumFractionDigits:max});
+const f0=NF(0,0), f1=NF(1,1), f2=NF(2,2);
+const fmt = {
+  int: v=>f0.format(v),
+  brl: v=>'R$ '+f2.format(v),
+  brl0: v=>'R$ '+(Math.abs(v)>=1000?f0.format(v):f2.format(v)),
+  pct: v=>f2.format(v)+'%',
+  x: v=>f2.format(v)+'×',
+  compact: v=>{const a=Math.abs(v); const t=x=>f1.format(x).replace(/,0$/,''); return a>=1e6?t(v/1e6)+' mi':a>=1e4?f0.format(v/1e3)+' mil':a>=1e3?t(v/1e3)+' mil':f0.format(v);}
+};
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = s=>s?s.replace(' - ',' a '):'';
+
+/* ---------- modelo ---------- */
+const prevOf = x => (x==null||x.v==null||x.chg==null||x.chg<=-100) ? null : x.v/(1+x.chg/100);
+function pick(o, map){
+  const r={};
+  /* 0 = métrica não informada no relatório; +100% exato = comparação contra base zerada */
+  for(const k in map){ const x=o[map[k]]; if(!x||x.v==null||x.v===0){ r[k]=null; continue; } const chg = x.chg===100 ? null : x.chg; r[k]={v:x.v, p:prevOf({v:x.v,chg}), chg}; }
+  return r;
+}
+function channelsOf(rep){
+  const g=rep.google, y=rep.youtube, m=rep.meta_ads;
+  return {
+    google: pick(g,{cost:'Custo (R$)',imp:'Impressões',clicks:'Cliques',conv:'Conversões',ctr:'CTR (%)',cpc:'Custo por clique (R$)',cpm:'CPM médio (R$)',cpa:'Custo/Conversão (R$)',lost:'Parcela de impressões perdidas - Pesquisa (orçamento)'}),
+    youtube: pick(y,{cost:'Custo (R$)',imp:'Impressões',clicks:'Cliques',conv:'Conversões',ctr:'CTR (%)',cpc:'Custo por clique (R$)'}),
+    facebook: pick(m,{cost:'Valor gasto (Facebook) (R$)',imp:'Impressões (Facebook)',clicks:'Cliques (Facebook)',reach:'Alcance (Facebook)'}),
+    instagram: pick(m,{cost:'Valor gasto (Instagram) (R$)',imp:'Impressões (Instagram)',clicks:'Cliques (Instagram)',reach:'Alcance (Instagram)'}),
+    metaTotal: pick(m,{cost:'Valor gasto (R$)',imp:'Impressões',clicks:'Cliques (todos)',reach:'Alcance'})
+  };
+}
+const withChg = o => o ? {...o, chg: o.p ? (o.v/o.p-1)*100 : null} : null;
+function sumOf(C, key, chs){
+  let v=0,p=0,ok=true,any=false;
+  for(const c of chs){ const x=C[c][key]; if(!x) continue; any=true; v+=x.v; if(x.p==null) ok=false; else p+=x.p; }
+  return any ? withChg({v, p: ok?p:null}) : null;
+}
+const ratio = (a,b,m=1) => (a&&b&&b.v) ? withChg({v:a.v/b.v*m, p:(a.p!=null&&b.p)?a.p/b.p*m:null}) : null;
+function aggregate(C, chs){
+  const cost=sumOf(C,'cost',chs), imp=sumOf(C,'imp',chs), clicks=sumOf(C,'clicks',chs);
+  const convCh=chs.filter(c=>c==='google'||c==='youtube');
+  const conv=convCh.length?sumOf(C,'conv',convCh):null;
+  const convCost=convCh.length?sumOf(C,'cost',convCh):null;
+  const fb=chs.includes('facebook'), ig=chs.includes('instagram');
+  const reachSrc = fb&&ig ? C.metaTotal.reach : fb ? C.facebook.reach : ig ? C.instagram.reach : null;
+  const reach = reachSrc ? {...reachSrc} : null;
+  const metaCh=chs.filter(c=>c==='facebook'||c==='instagram');
+  const metaImp = metaCh.length ? sumOf(C,'imp',metaCh) : null;
+  return {cost,imp,clicks,conv,reach,convCh,
+    ctr:ratio(clicks,imp,100), cpc:ratio(cost,clicks), cpm:ratio(cost,imp,1000), cpa:ratio(convCost,conv),
+    freq: (metaImp&&reach) ? ratio(metaImp,reach) : null};
+}
+const reportKey = () => state.year==='2026' && state.period!=='year' ? state.period : state.year;
+const selList = () => ORDER.filter(c=>state.sel.has(c));
+
+/* ---------- peças de UI ---------- */
+function chgChip(chg, dir, suffix){
+  if(chg==null || !isFinite(chg)) return '<span class="chg plain">sem comparação</span>';
+  const up = chg>0, flat=Math.abs(chg)<0.005;
+  const cls = flat||dir==null ? (dir==null?'neutral':'plain') : ((up&&dir==='up')||(!up&&dir==='down') ? 'good':'bad');
+  return `<span class="chg ${cls}">${flat?'■':up?'▲':'▼'} ${f2.format(Math.abs(chg))}%${suffix?' '+suffix:''}</span>`;
+}
+const DEF = {
+  cost:  {lbl:'Investimento', f:'brl0', dir:null},
+  imp:   {lbl:'Impressões', f:'int', dir:'up'},
+  clicks:{lbl:'Cliques', f:'int', dir:'up'},
+  conv:  {lbl:'Conversões', f:'int', dir:'up'},
+  ctr:   {lbl:'CTR', f:'pct', dir:'up'},
+  cpc:   {lbl:'Custo por clique', f:'brl', dir:'down'},
+  cpm:   {lbl:'CPM', f:'brl', dir:'down'},
+  cpa:   {lbl:'Custo por conversão', f:'brl', dir:'down'},
+  reach: {lbl:'Alcance', f:'int', dir:'up'},
+  freq:  {lbl:'Frequência média', f:'x', dir:null},
+  lost:  {lbl:'Impr. perdidas por orçamento', f:'pct', dir:'down'}
+};
+function kpiTile(k, x, opts={}){
+  const d=DEF[k]; if(!x) return '';
+  const dir = opts.dir!==undefined?opts.dir:d.dir;
+  const chip = chgChip(x.chg, dir);
+  const cls = x.chg==null?'plain':(dir==null?'neutral':((x.chg>0&&dir==='up')||(x.chg<0&&dir==='down')?'good':'bad'));
+  return `<div class="kpi ${cls}"><span class="lbl">${opts.lbl||d.lbl}${opts.calc?' <i>· calculado</i>':''}</span><span class="val">${fmt[opts.f||d.f](x.v)}</span>${chip}</div>`;
+}
+function statTile(k, x, sub){
+  const d=DEF[k]; if(!x) return '';
+  return `<div class="stat"><span class="lbl">${d.lbl}</span><span class="val">${fmt[d.f](x.v)}</span>${sub?`<span class="sub">${sub}</span>`:''}${chgChip(x.chg,d.dir,'vs período anterior')}</div>`;
+}
+const dot = c => `<span class="dot" style="background:${CH[c].color}"></span>`;
+const warnBox = (title, text) => `<div class="warn"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><div><b>${title}</b><p>${text}</p></div></div>`;
+const joinNames = arr => arr.length<=1?arr.join(''):arr.slice(0,-1).join(', ')+' e '+arr[arr.length-1];
+
+/* ---------- filtros ---------- */
+function renderFilters(){
+  const all = state.sel.size===ORDER.length;
+  document.getElementById('chFilter').innerHTML =
+    `<button class="chip ghost" data-ch="all" aria-pressed="${all}">Todos</button>` +
+    ORDER.map(c=>`<button class="chip" data-ch="${c}" aria-pressed="${state.sel.has(c)}" style="--dc:${CH[c].color}"><span class="dot"></span>${CH[c].short}</button>`).join('');
+  const pr=document.getElementById('periodRow');
+  pr.hidden = state.year!=='2026';
+  if(state.year==='2026'){
+    document.getElementById('periodFilter').innerHTML =
+      `<button class="wide" data-p="year" aria-pressed="${state.period==='year'}">Ano · Jan–Nov</button>` +
+      MONTH_KEYS.map((k,i)=>`<button data-p="${k}" aria-pressed="${state.period===k}" title="${MONTHS_FULL[i]} de 2026">${MONTHS[i]}</button>`).join('');
+  }
+}
+document.getElementById('chFilter').addEventListener('click', e=>{
+  const b=e.target.closest('[data-ch]'); if(!b) return;
+  const c=b.dataset.ch;
+  if(c==='all'){ state.sel=new Set(ORDER); }
+  else if(state.sel.size===ORDER.length){ state.sel=new Set([c]); }       // com todos ativos, o clique isola o canal
+  else if(state.sel.has(c)){ state.sel.delete(c); if(!state.sel.size) state.sel=new Set(ORDER); }
+  else state.sel.add(c);
+  render();
+});
+document.getElementById('periodFilter').addEventListener('click', e=>{
+  const b=e.target.closest('[data-p]'); if(!b) return;
+  state.period=b.dataset.p; render();
+});
+
+/* ---------- hero ---------- */
+const ARROW_UP = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const ARROW_DN = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg>';
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function renderHero(rep, G){
+  const y=state.year, isMonth = y==='2026' && state.period!=='year';
+  const mi = isMonth ? MONTH_KEYS.indexOf(state.period) : -1;
+  const title = isMonth ? `<span class="hl">${MONTHS_FULL[mi]}</span> de 2026`
+    : y==='2026' ? `2026: <span class="hl">o melhor ano</span> do HO até aqui`
+    : y==='2025' ? `2025: <span class="hl">um ano de escala</span>`
+    : `2024: <span class="hl">a base do crescimento</span>`;
+  const eyebrow = isMonth ? 'Relatório mensal · 2026' : y==='2026' ? 'Ano em andamento · janeiro a novembro' : `Relatório anual · ${y}`;
+  document.getElementById('heroBg').style.backgroundImage = IMG && IMG[y] ? `url(${IMG[y]})` : 'none';
+  const top = G.hero;
+  document.getElementById('heroInner').innerHTML = `
+    <p class="hero-eyebrow">${eyebrow}</p>
+    <h1>${title}</h1>
+    <p class="hero-sub">${G.sentence}</p>
+    <div class="hero-meta"><span>Período: <b>${fmtDate(rep.meta['Período'])}</b></span>${G.basisPill?`<span>${G.basisPill}</span>`:''}</div>
+    ${top.length?`<div class="hero-kpis">${top.map(g=>`<div class="hk"><div class="n">${g.pct>0?ARROW_UP:ARROW_DN}${pctTxt(g.pct)}</div><div class="l">${GM[g.m].l}${g.scope!=='Total'?` · ${g.scope}`:''}</div><div class="d">${growthDetail(g)}</div></div>`).join('')}</div>`:''}`;
+}
+
+/* ---------- crescimento ---------- */
+const GM = {
+  conv:  {l:'Conversões', lw:'conversões', dir:'up', f:'int'},
+  clicks:{l:'Cliques', lw:'cliques', dir:'up', f:'int'},
+  imp:   {l:'Impressões', lw:'impressões', dir:'up', f:'int'},
+  reach: {l:'Alcance', lw:'alcance', dir:'up', f:'int'},
+  ctr:   {l:'CTR', lw:'CTR', dir:'up', f:'pct'},
+  cpa:   {l:'Custo por conversão', lw:'custo por conversão', dir:'down', f:'brl'},
+  cpc:   {l:'Custo por clique', lw:'custo por clique', dir:'down', f:'brl'},
+  cpm:   {l:'CPM', lw:'CPM', dir:'down', f:'brl'}
+};
+const pctTxt = p => (p>0?'+':'−') + (Math.abs(p)>=100 ? f0.format(Math.abs(p)) : f1.format(Math.abs(p))) + '%';
+function growthDetail(g){
+  if(g.from!=null && g.cross) return `${fmt[GM[g.m].f](g.from)} → ${fmt[GM[g.m].f](g.to)} · ${g.basis}`;
+  const mult = g.pct>=100 ? ` · ${f1.format(1+g.pct/100).replace(/,0$/,'')}× o período anterior` : '';
+  return `${fmt[GM[g.m].f](g.to)} ${g.basis}${mult}`;
+}
+function growth(){
+  const key=reportKey(), C=channelsOf(RAW[key]), chs=selList();
+  const yearView = !(state.year==='2026' && state.period!=='year');
+  const prevKey = yearView ? ({'2025':'2024','2026':'2025'})[state.year] : null;
+  const items=[], seen=new Set();
+  const scopeName = g => g.length===ORDER.length ? 'Total' : g.length===1 ? CH[g[0]].name : joinNames(g.map(c=>CH[c].short));
+  const add = (scope, agg, m, cur, prev, cross, basis, chList) => {
+    if(cur==null || prev==null || !prev) return;
+    const pct=(cur/prev-1)*100; if(!isFinite(pct)) return;
+    const good = GM[m].dir==='up' ? pct>=1 : pct<=-1;
+    const id=scope+'|'+m; if(!good || seen.has(id)) return; seen.add(id);
+    items.push({scope, agg, m, pct, from:prev, to:cur, cross, basis, chs:chList});
+  };
+  const mi = MONTH_KEYS.indexOf(state.period);
+  if(prevKey){
+    const P=channelsOf(RAW[prevKey]);
+    const g = chs.filter(c=>!(isMeta(c) && prevKey==='2024'));
+    const basis = state.year==='2026' ? 'jan–nov/26 vs ano de 2025' : `vs ${prevKey}`;
+    if(g.length){
+      const a=aggregate(C,g), b=aggregate(P,g);
+      for(const m in GM) if(a[m]&&b[m]) add(g.length===chs.length?scopeName(g):scopeName(g), true, m, a[m].v, b[m].v, true, basis, g);
+      if(g.length>1) for(const c of g){ const a1=aggregate(C,[c]), b1=aggregate(P,[c]); for(const m in GM) if(a1[m]&&b1[m]) add(CH[c].name, false, m, a1[m].v, b1[m].v, true, basis, [c]); }
+    }
+  }
+  /* variações da plataforma (período anterior equivalente) */
+  const basisP = !yearView ? 'vs mês anterior' : state.year==='2024' ? 'vs 2023' : 'vs período anterior';
+  const gp = chs.filter(c=>!(isMeta(c) && state.year==='2024'));
+  if(!prevKey && gp.length){ const a=aggregate(C,gp); for(const m in GM) if(a[m]&&a[m].p) add(scopeName(gp), true, m, a[m].v, a[m].p, false, basisP, gp); }
+  for(const c of gp){ const a=aggregate(C,[c]); for(const m in GM) if(a[m]&&a[m].p) add(CH[c].name, false, m, a[m].v, a[m].p, false, basisP, [c]); }
+
+  const score = g => Math.abs(g.pct) * (g.cross?1.15:1) * ({conv:1.3,clicks:1.1,reach:1,imp:.95,cpa:1.2,cpc:1,ctr:.9,cpm:.8})[g.m];
+  items.sort((x,y)=>score(y)-score(x));
+  const agg = items.filter(g=>g.agg), solo = items.filter(g=>!g.agg);
+  const heroPool = [...agg, ...solo]; const hero=[], used=new Set();
+  for(const g of heroPool){ if(hero.length===3) break; if(used.has(g.m)) continue; used.add(g.m); hero.push(g); }
+  const band = items[0] || null;
+  const wins = items.filter(g=>g!==band && !hero.includes(g)).slice(0, isCompact()?3:6);
+  /* frase do hero */
+  const phrase = g => g.pct>0 ? `<b>${pctTxt(g.pct)} em ${GM[g.m].lw}</b>` : `<b>${pctTxt(g.pct)} no ${GM[g.m].lw}</b>`;
+  let sentence;
+  const list = hero.length ? joinNames(hero.map(phrase)) : '';
+  if(!hero.length) sentence = 'Google Pesquisa, YouTube, Facebook e Instagram em uma leitura só. Use os filtros para ver um canal isolado ou a combinação que quiser.';
+  else if(state.year==='2026' && yearView) sentence = `Comparado a 2025 inteiro, 2026 já entrega ${list}, com um mês a menos no período.`;
+  else if(state.year==='2025') sentence = `Em relação a 2024, o HO fechou 2025 com ${list}.`;
+  else if(state.year==='2024') sentence = `Em relação a 2023, 2024 trouxe ${list} e montou a base para os anos seguintes.`;
+  else sentence = `Em relação ao mês anterior, ${MONTHS_FULL[mi]} entregou ${list}.`;
+  const basisPill = prevKey ? `Crescimento comparado a: <b>${state.year==='2026'?'ano de 2025 (12 meses)':'ano de 2024'}</b>` : `Comparação da plataforma: <b>${fmtDate(RAW[key].meta['Período de comparação'])}</b>`;
+  return {hero, band, wins, sentence, basisPill, all:items};
+}
+function renderGrowth(G){
+  if(!G.band) return '';
+  const b=G.band, chips=G.all.filter(g=>g!==b).slice(0,4);
+  const dotFor = g => g.chs && g.chs.length===1 ? `<span class="dot" style="background:${CH[g.chs[0]].color}"></span>` : '';
+  const lead = (v) => GM[b.m].dir==='up' && GM[b.m].f==='int' ? `${fmt.int(v)} ${GM[b.m].lw}` : `${GM[b.m].l} de ${fmt[GM[b.m].f](v)}`;
+  const h3 = b.cross ? `${lead(b.to)}${b.scope!=='Total'?` no ${b.scope}`:''}, contra ${fmt[GM[b.m].f](b.from)} ${state.year==='2026'?'em 2025 inteiro':'no ano anterior'}`
+    : `${GM[b.m].l}${b.scope!=='Total'?` no ${b.scope}`:''}: ${fmt[GM[b.m].f](b.to)} ${b.basis}`;
+  const txt = b.pct>=100 ? `Isso é ${f1.format(1+b.pct/100).replace(/,0$/,'')} vezes o resultado do período de comparação.` : b.pct<0 ? `O mesmo resultado custando menos: mais eficiência para cada real investido.` : `Crescimento consistente sobre uma base que já era relevante.`;
+  let h = `<div class="block"><div class="grow-band"><div class="gb-inner">
+    <span class="gb-tag"><i>${CHECK}</i>Maior destaque de crescimento</span>
+    <div class="gb-num">${pctTxt(b.pct)}<small>${GM[b.m].lw}${b.scope!=='Total'?' · '+esc(b.scope):''}</small></div>
+    <div class="gb-txt"><h3>${h3}</h3><p>${txt}</p>
+    ${chips.length?`<div class="gb-chips">${chips.map(g=>`<span>${GM[g.m].l}${g.scope!=='Total'?' · '+g.scope:''} ${pctTxt(g.pct)}</span>`).join('')}</div>`:''}</div>
+  </div></div>`;
+  if(G.wins.length) h += `<div class="blk-head" style="margin-top:8px"><div><p class="eyebrow">Crescimento</p><h2 class="blk-title">Onde o HO mais cresceu</h2>
+    <p class="blk-sub">Os maiores avanços do período${G.all[0]&&G.all[0].cross?', comparando com o ano anterior completo':''}. Nos custos, a queda é o resultado positivo.</p></div></div>
+    <div class="wins">${G.wins.map(g=>`<div class="win"><div class="top"><span class="sc">${dotFor(g)}${esc(g.scope)}</span><span class="ic">${g.pct>0?ARROW_UP:ARROW_DN}</span></div><div class="pc">${pctTxt(g.pct)}</div><div class="mt">${GM[g.m].l}</div><div class="dt">${growthDetail(g)}</div></div>`).join('')}</div>`;
+  return h + `</div>`;
+}
+
+/* ---------- ano a ano ---------- */
+function renderYoY(chs){
+  const YRS=['2024','2025','2026'];
+  const A = YRS.map(y=>aggregate(channelsOf(RAW[y]),chs));
+  const defsAll = [['cost','Investimento','brl0',null],['conv','Conversões','int','up'],['clicks','Cliques','int','up'],['imp','Impressões','int','up'],['cpa','Custo por conversão','brl','down'],['ctr','CTR','pct','up']]; const defs = isCompact() ? defsAll.filter(d=>['cost','conv','clicks'].includes(d[0])) : defsAll;
+  const cards = defs.map(([k,l,f,dir])=>{
+    const vals=A.map(a=>a[k]?a[k].v:null); if(vals.every(v=>v==null)) return '';
+    const max=Math.max(...vals.filter(v=>v!=null))||1;
+    const chip=(i)=>{ const a=vals[i-1], b=vals[i]; if(a==null||b==null||!a) return ''; const p=(b/a-1)*100; const good=dir==null?null:(dir==='up'?p>0:p<0); return `<span class="chg ${good==null?'neutral':good?'good':'bad'}">${YRS[i-1].slice(2)}→${YRS[i].slice(2)} ${p>0?'▲':'▼'} ${Math.abs(p)>=100?f0.format(Math.abs(p)):f1.format(Math.abs(p))}%</span>`; };
+    return `<div class="yc"><p class="yt">${l}</p><div class="yg">${chip(1)}${chip(2)}</div><div class="cols">${vals.map((v,i)=>`<div class="col${YRS[i]===state.year?' on':''}"><span class="v">${v==null?'—':fmt[f](v)}</span><span class="bar" style="height:${v==null?0:Math.max(3,Math.round(v/max*96))}px"></span><span class="y">${YRS[i]}${YRS[i]==='2026'?'*':''}</span></div>`).join('')}</div></div>`;
+  }).join('');
+  return `<div class="block"><div class="blk-head"><div><p class="eyebrow">Evolução</p><h2 class="blk-title">Três anos lado a lado</h2>
+    <p class="blk-sub">Totais anuais dos canais selecionados. A barra azul é o ano desta página. *2026 considera janeiro a novembro.</p></div></div><div class="yoy">${cards}</div></div>`;
+}
+
+/* ---------- visão geral ---------- */
+function renderOverview(C, chs, A, key){
+  const names = chs.map(c=>CH[c].short);
+  const convSub = A.convCh.length ? (A.convCh.length===2?'Google + YouTube':CH[A.convCh[0]].short) : '';
+  let h = `<div class="block"><div class="blk-head"><div><p class="eyebrow">Visão geral</p><h2 class="blk-title">${chs.length===ORDER.length?'Todos os canais':joinNames(names)}</h2>
+    <p class="blk-sub">Totais do período para os canais selecionados. Variações em relação ao período de comparação do relatório; nos totais combinados, a variação é calculada a partir dos valores anteriores de cada canal.</p></div></div>`;
+  if(SUSPECT_META[state.year] && (chs.includes('facebook')||chs.includes('instagram')))
+    h += warnBox('Dados de Facebook e Instagram de 2024 em revisão', 'O bloco de métricas do Meta no relatório de 2024 é idêntico ao de Novembro/2026 (inclusive as variações), e o anúncio mais visto do ano (419.004 impressões) supera o total do canal informado (172.934). Os números aparecem abaixo como vieram no relatório, mas devem ser confirmados.');
+  h += `<div class="stats">${statTile('cost',A.cost)}${statTile('imp',A.imp)}${statTile('clicks',A.clicks, chs.some(c=>c==='facebook'||c==='instagram')?'No Meta, “cliques (todos)”':'')}${A.conv?statTile('conv',A.conv,convSub):statTile('reach',A.reach,'Pessoas alcançadas no Meta')}</div>`;
+  h += `<div class="kpis">${kpiTile('ctr',A.ctr,{calc:true})}${kpiTile('cpc',A.cpc,{calc:true})}${kpiTile('cpm',A.cpm,{calc:true})}${A.cpa?kpiTile('cpa',A.cpa,{calc:true,lbl:'Custo por conversão'}):''}${A.conv?kpiTile('reach',A.reach,{lbl:'Alcance (Meta)'}):''}</div>`;
+  h += `</div>`;
+
+  /* distribuição + leitura */
+  if(chs.length>1){
+    const total=A.cost.v;
+    const segs = chs.map(c=>({c, v:C[c].cost?C[c].cost.v:0})).filter(s=>s.v>0);
+    h += `<div class="block"><div class="grid2">
+      <div class="card"><p class="card-title"><span>Distribuição do investimento</span><span>${fmt.brl(total)}</span></p>
+        <div class="share-bar">${segs.map(s=>{const pc=s.v/total*100;return `<div class="s" style="flex:${s.v} 1 0;background:${CH[s.c].color}" data-tip="${esc(CH[s.c].name)}|${fmt.brl(s.v)} · ${f1.format(pc)}%">${pc>=9?f1.format(pc)+'%':''}</div>`;}).join('')}</div>
+        <div class="legend">${segs.map(s=>`<span><i class="dot" style="background:${CH[s.c].color}"></i>${CH[s.c].short} · ${fmt.brl0(s.v)}</span>`).join('')}</div>
+      </div>
+      <div class="card"><p class="card-title"><span>Leitura rápida</span></p><ul class="insights">${insights(C,chs,A)}</ul>
+      <p class="note">Destaques gerados a partir dos números do relatório para os canais selecionados.</p></div>
+    </div>
+    <div class="card" style="margin-top:18px"><p class="card-title"><span>Comparativo entre canais</span><span>CTR, CPC e custo/conv. calculados</span></p><div class="table-wrap">${channelTable(C,chs,A)}</div></div></div>`;
+  }
+  return h;
+}
+function channelTable(C, chs, A){
+  const cell=(x,f)=>x?fmt[f](x.v):'<span class="na">—</span>';
+  const row=c=>{const a=aggregate(C,[c]);return `<tr><td><span class="nm">${dot(c)}${CH[c].name}</span></td><td>${cell(a.cost,'brl')}</td><td>${cell(a.imp,'int')}</td><td>${cell(a.clicks,'int')}</td><td>${cell(a.ctr,'pct')}</td><td>${cell(a.cpc,'brl')}</td><td>${cell(a.conv,'int')}</td><td>${cell(a.cpa,'brl')}</td></tr>`;};
+  return `<table class="tbl"><thead><tr><th>Canal</th><th>Investimento</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>CPC</th><th>Conversões</th><th>Custo/conv.</th></tr></thead>
+  <tbody>${chs.map(row).join('')}</tbody>
+  <tfoot><tr><td>Total</td><td>${cell(A.cost,'brl')}</td><td>${cell(A.imp,'int')}</td><td>${cell(A.clicks,'int')}</td><td>${cell(A.ctr,'pct')}</td><td>${cell(A.cpc,'brl')}</td><td>${cell(A.conv,'int')}</td><td>${cell(A.cpa,'brl')}</td></tr></tfoot></table>`;
+}
+function insights(C, chs, A){
+  const per = chs.map(c=>({c, a:aggregate(C,[c])}));
+  const out=[];
+  const byCost=[...per].sort((x,y)=>(y.a.cost?.v||0)-(x.a.cost?.v||0))[0];
+  if(byCost.a.cost) out.push(`<b>${CH[byCost.c].name}</b> concentrou ${f1.format(byCost.a.cost.v/A.cost.v*100)}% do investimento (${fmt.brl(byCost.a.cost.v)}).`);
+  const byCpc=per.filter(p=>p.a.cpc).sort((x,y)=>x.a.cpc.v-y.a.cpc.v);
+  if(byCpc.length>1) out.push(`Clique mais barato no <b>${CH[byCpc[0].c].name}</b> (${fmt.brl(byCpc[0].a.cpc.v)}); o mais caro foi no ${CH[byCpc[byCpc.length-1].c].name} (${fmt.brl(byCpc[byCpc.length-1].a.cpc.v)}).`);
+  const byCtr=per.filter(p=>p.a.ctr).sort((x,y)=>y.a.ctr.v-x.a.ctr.v);
+  if(byCtr.length>1) out.push(`Maior taxa de cliques no <b>${CH[byCtr[0].c].name}</b>: ${fmt.pct(byCtr[0].a.ctr.v)} das impressões viraram clique.`);
+  const conv=per.filter(p=>p.a.conv);
+  if(conv.length===2){ const [a,b]=conv.sort((x,y)=>x.a.cpa.v-y.a.cpa.v); out.push(`Conversão mais barata no <b>${CH[a.c].name}</b> (${fmt.brl(a.a.cpa.v)}), contra ${fmt.brl(b.a.cpa.v)} no ${CH[b.c].name}.`); }
+  else if(conv.length===1){ const a=conv[0]; out.push(`<b>${CH[a.c].name}</b>: ${fmt.int(a.a.conv.v)} conversões a ${fmt.brl(a.a.cpa.v)} cada.`); }
+  const grow=per.filter(p=>p.a.clicks&&p.a.clicks.chg!=null).sort((x,y)=>y.a.clicks.chg-x.a.clicks.chg);
+  if(grow.length>1 && !SUSPECT_META[state.year]) out.push(`Maior variação de cliques: <b>${CH[grow[0].c].name}</b> (${grow[0].a.clicks.chg>0?'+':''}${f1.format(grow[0].a.clicks.chg)}% vs período anterior).`);
+  return out.slice(0, isCompact()?3:out.length).map(t=>`<li>${t}</li>`).join('');
+}
+
+/* ---------- evolução mensal (2026) ---------- */
+const METRICS = {cost:'Investimento', imp:'Impressões', clicks:'Cliques', conv:'Conversões'};
+function renderMonthly(chs){
+  const metric = state.metric;
+  const series = metric==='conv' ? chs.filter(c=>c==='google'||c==='youtube') : chs;
+  const head = `<div class="blk-head"><div><p class="eyebrow">Evolução mensal</p><h2 class="blk-title">${METRICS[metric]} por mês em 2026</h2>
+    <p class="blk-sub">Clique em um mês para abrir o relatório daquele mês. Conversões existem só no Google e no YouTube.</p></div>
+    <div class="seg" id="metricSeg">${Object.keys(METRICS).map(k=>`<button class="wide" data-m="${k}" aria-pressed="${k===metric}">${METRICS[k]}</button>`).join('')}</div></div>`;
+  if(!series.length) return `<div class="block">${head}<div class="card empty">Conversões só existem para Google e YouTube. Inclua um desses canais no filtro.</div></div>`;
+  const rows = MONTH_KEYS.map((k,i)=>{ const C=channelsOf(RAW[k]); const vals=series.map(c=>({c, v:C[c][metric]?C[c][metric].v:0})); return {k,i,vals,tot:vals.reduce((s,x)=>s+x.v,0)}; });
+  const max = Math.max(...rows.map(r=>r.tot))||1;
+  const nice = niceMax(max);
+  const W=1000,H=320,pl=54,pr=8,pt=26,pb=30, iw=W-pl-pr, ih=H-pt-pb, slot=iw/rows.length, bw=Math.min(54,slot*.62);
+  const yv=v=>pt+ih-(v/nice)*ih;
+  const f = metric==='cost' ? v=>'R$ '+fmt.compact(v) : fmt.compact;
+  let g=`<g class="grid">${[0,.25,.5,.75,1].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${yv(nice*t)}" y2="${yv(nice*t)}"/>`).join('')}</g>`;
+  g+=`<g class="axis">${[0,.25,.5,.75,1].map(t=>`<text x="${pl-10}" y="${yv(nice*t)+4}" text-anchor="end">${f(nice*t)}</text>`).join('')}</g>`;
+  const selIdx = state.period==='year' ? -1 : MONTH_KEYS.indexOf(state.period);
+  rows.forEach(r=>{
+    const cx=pl+slot*r.i+slot/2, x=cx-bw/2;
+    const fade = selIdx>=0 && selIdx!==r.i ? ' opacity="0.38"' : '';
+    let y=pt+ih, segs='';
+    const vis=r.vals.filter(s=>s.v>0);
+    vis.forEach((s,j)=>{
+      const hgt=(s.v/nice)*ih; const top=y-hgt; const gap=j<vis.length-1?2:0;
+      const isTop=j===vis.length-1;
+      const hh=Math.max(0,hgt-(j>0?2:0));
+      if(isTop){ const rr=Math.min(4,hh); segs+=`<path d="M${x},${y-(j>0?2:0)} V${top+rr} Q${x},${top} ${x+rr},${top} H${x+bw-rr} Q${x+bw},${top} ${x+bw},${top+rr} V${y-(j>0?2:0)} Z" fill="${CH[s.c].hex}"/>`; }
+      else segs+=`<rect x="${x}" y="${top}" width="${bw}" height="${hh}" fill="${CH[s.c].hex}"/>`;
+      y=top;
+    });
+    const tip = `${MONTHS_FULL[r.i]} 2026|`+r.vals.map(s=>`${s.c}:${metric==='cost'?fmt.brl(s.v):fmt.int(s.v)}`).join(';')+`;tot:${metric==='cost'?fmt.brl(r.tot):fmt.int(r.tot)}`;
+    g+=`<g class="col" data-k="${r.k}" data-mtip="${esc(tip)}"${fade}><rect class="hit" x="${cx-slot/2}" y="${pt-20}" width="${slot}" height="${ih+20+pb}" rx="8"/>${segs}<text class="tot" x="${cx}" y="${yv(r.tot)-7}" text-anchor="middle">${f(r.tot)}</text></g>`;
+    g+=`<text class="xlab${selIdx===r.i?' on':''}" x="${cx}" y="${H-8}" text-anchor="middle">${MONTHS[r.i]}</text>`;
+  });
+  const tbl = `<table class="tbl"><thead><tr><th>Mês</th>${series.map(c=>`<th>${CH[c].short}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${MONTHS_FULL[r.i]}</td>${r.vals.map(s=>`<td>${metric==='cost'?fmt.brl(s.v):fmt.int(s.v)}</td>`).join('')}<td><b>${metric==='cost'?fmt.brl(r.tot):fmt.int(r.tot)}</b></td></tr>`).join('')}</tbody></table>`;
+  return `<div class="block">${head}<div class="card"><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${METRICS[metric]} por mês e canal em 2026">${g}</svg></div>
+    <div class="legend">${series.map(c=>`<span><i class="dot" style="background:${CH[c].color}"></i>${CH[c].name}</span>`).join('')}</div>
+    <details class="tview"><summary>Ver dados em tabela</summary><div class="table-wrap">${tbl}</div></details></div></div>`;
+}
+function niceMax(v){ const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; const m=n<=1?1:n<=1.5?1.5:n<=2?2:n<=2.5?2.5:n<=3?3:n<=4?4:n<=5?5:n<=6?6:n<=8?8:10; return m*p; }
+
+/* ---------- canais ---------- */
+function renderGoogle(rep, C){
+  const g=C.google, k=s=>g[s];
+  const t=rep.terms||[]; const maxCtr=Math.max(...t.map(x=>x.ctr||0),1);
+  return `<div class="block" id="sec-google"><div class="blk-head"><div><p class="eyebrow"><span class="dot" style="background:${CH.google.color}"></span>Canal</p><h2 class="blk-title">Google Pesquisa</h2>
+    <p class="blk-sub">Métricas e variações como informadas pela plataforma.</p></div></div>
+    <div class="kpis" style="margin-top:0">${kpiTile('cost',k('cost'))}${kpiTile('imp',k('imp'))}${kpiTile('clicks',k('clicks'))}${kpiTile('ctr',k('ctr'))}${kpiTile('cpc',k('cpc'))}${isCompact()?'':kpiTile('cpm',k('cpm'),{lbl:'CPM médio'})}${kpiTile('conv',k('conv'))}${kpiTile('cpa',k('cpa'))}${kpiTile('lost',k('lost'))}</div>
+    ${t.length?`<div class="card${isCompact()&&t.length>5?' collapsed':''}" style="margin-top:16px"><p class="card-title"><span>Top ${t.length} termos de pesquisa · por impressões</span></p><div class="table-wrap"><table class="tbl">
+      <thead><tr><th>Termo</th><th>Impressões</th><th>Cliques</th><th>CTR</th><th>Conversões</th><th>Conv. por clique</th></tr></thead>
+      <tbody>${t.map((x,i)=>`<tr${i>=5?' class="more"':''}><td><span class="term"><span class="rank">${i+1}</span>${esc(x.t)}</span></td><td>${fmt.int(x.imp)}</td><td>${fmt.int(x.cli)}</td><td><span class="bar-cell">${fmt.pct(x.ctr)}<span class="trk"><i style="width:${x.ctr/maxCtr*100}%;background:${CH.google.color}"></i></span></span></td><td>${f1.format(x.conv).replace(',0','')}</td><td>${x.cli?fmt.pct(x.conv/x.cli*100):'—'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">“Conv. por clique” é calculado (conversões ÷ cliques do termo). Termos listados como no relatório.</p>${isCompact()&&t.length>5?`<button class="more-btn" type="button" data-more>Ver os ${t.length} termos</button>`:''}</div>`:''}
+  </div>`;
+}
+function renderYouTube(C){
+  const y=C.youtube, a=aggregate(C,['youtube']);
+  return `<div class="block" id="sec-youtube"><div class="blk-head"><div><p class="eyebrow"><span class="dot" style="background:${CH.youtube.color}"></span>Canal</p><h2 class="blk-title">YouTube</h2>
+    <p class="blk-sub">Métricas e variações da plataforma; custo por conversão e CPM calculados sobre os números do relatório.</p></div></div>
+    <div class="kpis" style="margin-top:0">${kpiTile('cost',y.cost)}${kpiTile('imp',y.imp)}${kpiTile('clicks',y.clicks)}${kpiTile('ctr',y.ctr)}${kpiTile('cpc',y.cpc)}${kpiTile('conv',y.conv)}${kpiTile('cpa',a.cpa,{calc:true})}${kpiTile('cpm',a.cpm,{calc:true})}</div>
+  </div>`;
+}
+function renderMeta(rep, C, chs){
+  const mc = chs.filter(c=>c==='facebook'||c==='instagram');
+  const both = mc.length===2;
+  const A = aggregate(C, mc);
+  const title = both ? 'Facebook & Instagram' : CH[mc[0]].name;
+  const color = both ? `linear-gradient(135deg, ${CH.facebook.color} 50%, ${CH.instagram.color} 50%)` : CH[mc[0]].color;
+  let h = `<div class="block" id="sec-meta"><div class="blk-head"><div><p class="eyebrow"><span class="dot" style="background:${color}"></span>Canal · Meta Ads</p><h2 class="blk-title">${title}</h2>
+    <p class="blk-sub">Investimento, impressões, alcance e cliques do relatório${both?'':' para a plataforma selecionada'}; CTR, CPC, CPM e frequência calculados.</p></div></div>`;
+  if(SUSPECT_META[state.year]) h += warnBox('Números em revisão', 'Bloco idêntico ao relatório de Novembro/2026 e incoerente com o ranking de anúncios do ano. Confirme os valores de 2024 antes de apresentar.');
+  h += `<div class="kpis" style="margin-top:0">${kpiTile('cost',A.cost)}${kpiTile('imp',A.imp)}${kpiTile('reach',A.reach)}${kpiTile('clicks',A.clicks,{lbl:'Cliques (todos)'})}${kpiTile('ctr',A.ctr,{calc:true})}${kpiTile('cpc',A.cpc,{calc:true})}${kpiTile('cpm',A.cpm,{calc:true})}${kpiTile('freq',A.freq,{calc:true})}</div>`;
+  if(both){
+    const fb=C.facebook, ig=C.instagram;
+    const m=[['Investimento','cost','brl'],['Impressões','imp','int'],['Alcance','reach','int'],['Cliques','clicks','int']];
+    const fa=aggregate(C,['facebook']), ia=aggregate(C,['instagram']);
+    const r=[['CTR',fa.ctr,ia.ctr,'pct'],['CPC',fa.cpc,ia.cpc,'brl']];
+    h += `<div class="grid2" style="margin-top:16px"><div class="card"><p class="card-title"><span>Facebook × Instagram</span></p><div class="vs">${m.filter(([l,k])=>fb[k]&&ig[k]).map(([l,k,f])=>{const mx=Math.max(fb[k].v,ig[k].v)||1;return `<div class="m"><span class="lbl">${l}</span><div class="bars">${['facebook','instagram'].map(c=>`<div class="b" data-tip="${CH[c].name}|${l}: ${fmt[f](C[c][k].v)}"><span class="trk"><i style="width:${C[c][k].v/mx*100}%;background:${CH[c].color}"></i></span><span class="v">${fmt[f](C[c][k].v)}</span></div>`).join('')}</div></div>`;}).join('')}</div>
+      <div class="legend"><span><i class="dot" style="background:${CH.facebook.color}"></i>Facebook</span><span><i class="dot" style="background:${CH.instagram.color}"></i>Instagram</span></div></div>
+      <div class="card"><p class="card-title"><span>Eficiência por plataforma · calculado</span></p><div class="table-wrap"><table class="tbl"><thead><tr><th>Métrica</th><th>Facebook</th><th>Instagram</th></tr></thead><tbody>
+      ${r.map(([l,a,b,f])=>`<tr><td>${l}</td><td>${a?fmt[f](a.v):'—'}</td><td>${b?fmt[f](b.v):'—'}</td></tr>`).join('')}
+      <tr><td>CPM</td><td>${fa.cpm?fmt.brl(fa.cpm.v):'—'}</td><td>${ia.cpm?fmt.brl(ia.cpm.v):'—'}</td></tr>
+      <tr><td>Frequência</td><td>${fa.freq?fmt.x(fa.freq.v):'—'}</td><td>${ia.freq?fmt.x(ia.freq.v):'—'}</td></tr>
+      <tr><td>Participação no investimento</td><td>${fmt.pct(fb.cost.v/(fb.cost.v+ig.cost.v)*100)}</td><td>${fmt.pct(ig.cost.v/(fb.cost.v+ig.cost.v)*100)}</td></tr></tbody></table></div></div></div>`;
+  }
+  const ads = rep.ads||[];
+  if(ads.length) h += `<div class="card${isCompact()&&ads.length>3?' collapsed':''}" style="margin-top:16px"><p class="card-title"><span>Anúncios com melhor desempenho · Facebook + Instagram</span></p><div class="table-wrap"><table class="tbl">
+    <thead><tr><th>Anúncio</th><th>Impressões</th><th>Alcance</th><th>Cliques</th><th>CTR</th></tr></thead>
+    <tbody>${ads.map((a,i)=>{const t=a.t.length>170?a.t.slice(0,170).trim()+'…':a.t;return `<tr${isCompact()&&i>=3?' class="more"':''}><td class="wrapcell"><span class="term" style="align-items:flex-start;font-weight:500;color:var(--text)"><span class="rank">${i+1}</span><span title="${esc(a.t)}">${esc(t)}</span></span></td><td>${fmt.int(a.imp)}</td><td>${fmt.int(a.reach)}</td><td>${fmt.int(a.cli)}</td><td>${a.imp?fmt.pct(a.cli/a.imp*100):'—'}</td></tr>`;}).join('')}</tbody></table></div>
+    <p class="note">O relatório traz o ranking combinado das duas plataformas, sem separar Facebook e Instagram. CTR calculado (cliques ÷ impressões).</p>${isCompact()&&ads.length>3?`<button class="more-btn" type="button" data-more>Ver os ${ads.length} anúncios</button>`:''}</div>`;
+  return h + `</div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const key=reportKey(), rep=RAW[key], C=channelsOf(rep), chs=selList(), A=aggregate(C,chs);
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('active',a.dataset.year===state.year));
+  document.body.classList.toggle("compact", isCompact());
+  document.title = `HO · Resultados ${state.year}`;
+  const G = growth();
+  renderFilters(); renderHero(rep, G);
+  let h = renderGrowth(G) + renderOverview(C,chs,A,key);
+  if(state.year==='2026') h += renderMonthly(chs);
+  h += renderYoY(chs);
+  if(chs.includes('google')) h += renderGoogle(rep,C);
+  if(chs.includes('youtube')) h += renderYouTube(C);
+  if(chs.includes('facebook')||chs.includes('instagram')) h += renderMeta(rep,C,chs);
+  document.getElementById('app').innerHTML = h;
+  document.getElementById('foot').innerHTML = `Fonte: relatórios de marketing do HO (Google Ads e Meta Ads) · ${fmtDate(rep.meta['Período'])}. “Calculado” indica contas feitas sobre os números do relatório. Em 2026, os dados vão de janeiro a novembro.`;
+  const ms=document.getElementById('metricSeg');
+  if(ms) ms.addEventListener('click',e=>{const b=e.target.closest('[data-m]'); if(!b) return; state.metric=b.dataset.m; const y=scrollY; render(); scrollTo(0,y);});
+  document.querySelectorAll('.chart .col').forEach(el=>el.addEventListener('click',()=>{ state.period = state.period===el.dataset.k?'year':el.dataset.k; const y=scrollY; render(); scrollTo(0,y); }));
+}
+
+document.getElementById("app").addEventListener("click", e=>{ const b=e.target.closest("[data-more]"); if(!b) return; const c=b.closest(".card"); const open=c.classList.toggle("collapsed")===false; b.dataset.label = b.dataset.label || b.textContent; b.textContent = open ? "Mostrar menos" : b.dataset.label; });
+
+/* ---------- tooltip ---------- */
+const tip=document.getElementById('tip');
+function showTip(html,e){ tip.innerHTML=html; tip.classList.add('on'); moveTip(e); }
+function moveTip(e){ const w=tip.offsetWidth,h=tip.offsetHeight; let x=e.clientX+14,y=e.clientY+14; if(x+w>innerWidth-8) x=e.clientX-w-14; if(y+h>innerHeight-8) y=e.clientY-h-14; tip.style.left=x+'px'; tip.style.top=y+'px'; }
+document.addEventListener('mousemove',e=>{
+  const m=e.target.closest('[data-mtip]'), s=e.target.closest('[data-tip]');
+  if(m){ const [t,rest]=m.dataset.mtip.split('|'); const rows=rest.split(';').map(p=>{const [c,v]=p.split(':');return c==='tot'?`<div class="tr tot"><span>Total</span><b>${v}</b></div>`:`<div class="tr"><span><i style="background:${CH[c].hex}"></i>${CH[c].short}</span><b>${v}</b></div>`;}).reverse().join(''); showTip(`<div class="tt">${t}</div>${rows}<div style="margin-top:6px;font-size:11px;color:#8FA9CC">Clique para abrir o mês</div>`,e); }
+  else if(s){ const [t,v]=s.dataset.tip.split('|'); showTip(`<div class="tt">${t}</div><div>${v}</div>`,e); }
+  else tip.classList.remove('on');
+});
+
+/* ---------- rotas ---------- */
+function route(){ const y=location.hash.replace('#',''); state.year = ['2024','2025','2026'].includes(y)?y:'2026'; if(state.year!=='2026') state.period='year'; render(); }
+window.addEventListener('hashchange',()=>{ if(RAW){ route(); scrollTo(0,0); } });
+
+/* ---------- acesso ---------- */
+const b64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+async function unlock(pass){
+  if(!(window.crypto && crypto.subtle)) throw new Error('nocrypto');
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(ENC.s), iterations:ENC.n, hash:'SHA-256'}, km, {name:'AES-CBC', length:256}, false, ['decrypt']);
+  const buf = await crypto.subtle.decrypt({name:'AES-CBC', iv:b64(ENC.i)}, key, b64(ENC.c));
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function enter(data){
+  RAW = data;
+  document.documentElement.classList.remove('locked');
+  route();
+}
+(function boot(){
+  const bg=document.getElementById('gateBg'); if(IMG && IMG.login) bg.style.backgroundImage=`url(${IMG.login})`;
+  const form=document.getElementById('gateForm'), input=document.getElementById('gatePass'), err=document.getElementById('gateErr'), btn=document.getElementById('gateBtn'), card=document.getElementById('gateCard');
+  let saved=null; try{ saved=sessionStorage.getItem('ho-dash'); }catch(e){}
+  if(saved) unlock(saved).then(enter).catch(()=>{ try{sessionStorage.removeItem('ho-dash');}catch(e){} });
+  form.addEventListener('submit', async e=>{
+    e.preventDefault(); err.textContent=''; btn.disabled=true; btn.textContent='Verificando…';
+    try{
+      const data = await unlock(input.value);
+      try{ sessionStorage.setItem('ho-dash', input.value); }catch(e){}
+      enter(data);
+    }catch(ex){
+      err.textContent = ex && ex.message==='nocrypto' ? 'Este navegador não permite abrir o painel. Use Chrome, Edge ou Safari atualizados.' : 'Senha incorreta. Tente novamente.';
+      card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+      input.select();
+    }finally{ btn.disabled=false; btn.textContent='Entrar'; }
+  });
+})();
+</script>
+</body>
+</html>
