@@ -4,6 +4,10 @@ Dashboard de resultados de tráfego pago do HO (Google Pesquisa, YouTube, Facebo
 
 ## Abrir
 
+Online: **https://horp.vercel.app** (Vercel, projeto `horp`). Cada push na branch `main` publica a versão nova automaticamente. Só o `Dashboard HO.html` vai para o site (veja `.vercelignore`).
+
+Localmente:
+
 Abra `Dashboard HO.html` no navegador (Chrome, Edge ou Safari) e digite a senha. Os dados ficam criptografados dentro do arquivo (AES-256 com chave derivada da senha) e só aparecem depois do login.
 
 ## Estrutura
